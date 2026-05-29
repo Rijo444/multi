@@ -1,1 +1,1 @@
-console.log("Hello from Jenkins Multibranch Pipeline");
+console.log(" Multibranch Pipeline");
