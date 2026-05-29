@@ -1,25 +1,28 @@
 pipeline {
-    agent any
+    agent {
+        docker {
+            image 'node:18'
+        }
+    }
 
     stages {
+        stage('Install') {
+            steps {
+                sh 'node -v'
+                sh 'npm install'
+            }
+        }
 
         stage('Test') {
             steps {
-                echo 'Jenkins Multibranch Working!'
-                echo "Current branch: ${env.BRANCH_NAME}"
+                sh 'npm test'
             }
         }
-    }
 
-    post {
-        success {
-            echo 'Pipeline Success!'
+        stage('Branch Info') {
+            steps {
+                echo "Branch: ${env.BRANCH_NAME}"
+            }
         }
-
-        failure {
-            echo 'Pipeline Failed!'
-        }
-    }
-}
     }
 }
